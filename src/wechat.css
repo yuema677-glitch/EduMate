@@ -1,0 +1,135 @@
+.wxSteps,
+.wxNotice,
+.wxUpload,
+.wx h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wxSteps {
+  justify-content: space-between;
+  gap: 3px;
+}
+.wxSteps span {
+  padding: 5px 0;
+  border-bottom: 3px solid var(--line);
+  color: var(--muted);
+  flex: 1;
+  text-align: center;
+  font-size: 13px;
+}
+.wxSteps .now {
+  color: var(--accent);
+  border-color: var(--accent);
+  font-weight: bold;
+}
+.wxPanel,
+.wxLines > div {
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 14px;
+  overflow-wrap: anywhere;
+}
+.wxPanel h3 {
+  margin-top: 0;
+}
+.wxPanel .line,
+.wxPanel select {
+  margin-top: 10px;
+}
+.wxNotice,
+.wxError {
+  padding: 12px 14px;
+  border-radius: 9px;
+  background: var(--soft);
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: var(--accent);
+}
+.wxError {
+  color: var(--red);
+}
+.wxUpload {
+  position: relative;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  padding: 7px 10px;
+  border-radius: 8px;
+}
+.wxUpload input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.wx fieldset {
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+.wx textarea {
+  min-height: 78px;
+}
+.wx .wxDraft {
+  min-height: 140px;
+}
+.wx .wxLines {
+  max-height: 270px;
+  overflow-y: auto;
+}
+.wxLines > div {
+  padding: 9px;
+  margin-bottom: 6px;
+}
+.wxLines input:first-of-type {
+  width: 105px;
+}
+.wxLines input:last-of-type {
+  width: 194px;
+}
+.wxLines textarea {
+  min-height: 52px;
+}
+.wxLines button {
+  padding: 6px;
+}
+.wx button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.wxCrop {
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+  width: fit-content;
+  max-width: 100%;
+  margin: 10px auto;
+}
+.wxCrop img {
+  max-height: 45vh;
+  max-width: 100%;
+  display: block;
+  pointer-events: none;
+}
+.wxCrop i {
+  position: absolute;
+  border: 2px solid #2788ff;
+  background: #2586ff30;
+  pointer-events: none;
+}
+.wx [role="status"],
+.wx [role="alert"] {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+.wx pre {
+  font-size: 12px;
+}
+.wx select {
+  max-width: 100%;
+}
+.mini .wxPanel {
+  padding: 9px;
+}

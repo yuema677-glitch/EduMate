@@ -1,0 +1,96 @@
+.modal:has(.intake) {
+  width: min(815px, 96vw);
+}
+.intake fieldset {
+  min-inline-size: 0;
+  padding: 0;
+}
+.entryModes,
+.entryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.entryModes button,
+.entryDrop {
+  padding: 14px 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.entryModes button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.entryModes [aria-pressed="true"],
+.entryDrop {
+  background: var(--soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.entryDrop {
+  border-style: dashed;
+  text-align: center;
+}
+.intake textarea {
+  min-height: 154px;
+}
+.intake article {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.intake .line > select {
+  width: auto;
+  max-width: 100%;
+}
+.intake .line {
+  flex-wrap: wrap;
+}
+.intake label {
+  color: var(--text);
+  display: block;
+}
+.intake label input:not([type="checkbox"]),
+.intake label select {
+  width: 100%;
+  display: block;
+}
+.intake summary {
+  cursor: pointer;
+  color: var(--accent);
+  padding: 6px 0;
+}
+.entryList {
+  max-height: 40vh;
+  overflow: auto;
+  display: grid;
+  gap: 9px;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+.intake pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 38vh;
+  overflow: auto;
+  background: var(--bg);
+  padding: 12px;
+}
+.entryError {
+  color: var(--red);
+  font-weight: 600;
+}
+.intake input[hidden] {
+  display: none;
+}
+@media (max-width: 740px) {
+  .entryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .entryModes button {
+    flex-direction: column;
+  }
+}

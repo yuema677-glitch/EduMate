@@ -1,0 +1,10 @@
+node_modules
+dist
+release
+.tools
+*.db*
+*.bak
+.env
+*.log
+public/ocr
+bin/

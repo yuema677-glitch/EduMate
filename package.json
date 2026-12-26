@@ -1,0 +1,76 @@
+{
+  "name": "edumate",
+  "version": "0.4.0",
+  "description": "知学伴 学管师工作助理",
+  "author": "EduMate",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "build": "node native/build.cjs && node tools.cjs && tsc --noEmit && vite build",
+    "start": "npm run build && electron .",
+    "test": "node --test tests/*.test.cjs",
+    "pack": "npm run build && electron-builder",
+    "e2e": "node tests/e2e.cjs",
+    "postinstall": "node node_modules/electron/install.js",
+    "workflow": "node tests/workflow.cjs"
+  },
+  "dependencies": {
+    "dayjs": "^1.11.13",
+    "exceljs": "^4.4.0",
+    "unzipper": "^0.12.5"
+  },
+  "devDependencies": {
+    "electron": "^43.0.0",
+    "electron-builder": "^26.0.12",
+    "react": "^19",
+    "react-dom": "^19",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "vite": "^7",
+    "typescript": "^5.9",
+    "tailwindcss": "^4",
+    "@tailwindcss/vite": "^4",
+    "lucide-react": "^0.540.0",
+    "zustand": "^5",
+    "echarts": "^6",
+    "pdfjs-dist": "^5.4",
+    "tesseract.js": "^6",
+    "@tesseract.js-data/chi_sim": "^1",
+    "@tesseract.js-data/eng": "^1",
+    "playwright": "^1.55",
+    "@radix-ui/react-slot": "^1",
+    "class-variance-authority": "^0.7",
+    "prettier": "^3"
+  },
+  "build": {
+    "appId": "cn.edumate.work",
+    "productName": "知学伴",
+    "directories": {
+      "output": "release/0.4.0"
+    },
+    "files": [
+      "dist/**",
+      "desktop/**"
+    ],
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.education",
+      "hardenedRuntime": true
+    },
+    "npmRebuild": false,
+    "extraResources": [
+      {
+        "from": "bin",
+        "to": "bin",
+        "filter": [
+          "WechatWindow",
+          "WechatWindow.exe"
+        ]
+      }
+    ],
+    "asar": false
+  }
+}
